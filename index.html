@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="BrainButton™ is the world’s first brain fitness club—turning neuroscience into daily activations that train focus, memory, creativity, learning, and performance." />
+  <title>BrainButton™ — The World’s First Brain Fitness Club</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#05060b;
+      --panel:rgba(255,255,255,.055);
+      --panel-2:rgba(255,255,255,.085);
+      --line:rgba(255,255,255,.12);
+      --text:#f7f8ff;
+      --muted:#a5abc0;
+      --violet:#8a5cff;
+      --violet-2:#b794ff;
+      --cyan:#50e6ff;
+      --lime:#bfff63;
+      --danger:#ff6b9e;
+      --shadow:0 30px 90px rgba(0,0,0,.45);
+      --radius:28px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(138,92,255,.16), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(80,230,255,.10), transparent 28%),
+        linear-gradient(180deg,#05060b 0%,#080914 45%,#05060b 100%);
+      color:var(--text);
+      font-family:Manrope,system-ui,sans-serif;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom,black,transparent 85%);
+      z-index:-1;
+    }
+
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .container{width:min(var(--max),calc(100% - 36px));margin:auto}
+
+    .nav-wrap{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(18px);
+      background:linear-gradient(to bottom,rgba(5,6,11,.88),rgba(5,6,11,.45));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    nav{
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-family:"Space Grotesk";
+      font-weight:700;
+      letter-spacing:-.5px;
+      font-size:1.14rem;
+    }
+
+    .logo-mark{
+      width:38px;height:38px;border-radius:14px;
+      background:
+        radial-gradient(circle at 35% 30%,#fff 0 6%,transparent 7%),
+        linear-gradient(135deg,var(--violet),var(--cyan));
+      box-shadow:0 0 32px rgba(138,92,255,.45);
+      position:relative;
+    }
+
+    .logo-mark::after{
+      content:"";
+      position:absolute;
+      inset:9px;
+      border:1px solid rgba(255,255,255,.65);
+      border-radius:50%;
+    }
+
+    .nav-links{display:flex;gap:28px;color:var(--muted);font-size:.92rem}
+    .nav-links a:hover{color:#fff}
+
+    .nav-cta{
+      padding:12px 18px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.06);
+      border-radius:999px;
+      font-weight:700;
+      transition:.25s;
+    }
+    .nav-cta:hover{transform:translateY(-2px);background:rgba(255,255,255,.11)}
+
+    .hero{
+      min-height:calc(100vh - 78px);
+      display:grid;
+      place-items:center;
+      position:relative;
+      padding:78px 0 60px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      align-items:center;
+      gap:64px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.11);
+      background:rgba(255,255,255,.045);
+      color:#d7d9e8;
+      font-size:.82rem;
+      font-weight:700;
+      letter-spacing:.03em;
+    }
+
+    .eyebrow-dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--lime);
+      box-shadow:0 0 18px var(--lime);
+    }
+
+    h1{
+      font-family:"Space Grotesk";
+      font-size:clamp(3.5rem,7vw,6.8rem);
+      line-height:.92;
+      letter-spacing:-.065em;
+      margin:24px 0 26px;
+      max-width:760px;
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg,#fff 0%,#c9b7ff 42%,#66e9ff 78%,#fff 100%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero-copy{
+      font-size:1.12rem;
+      line-height:1.75;
+      color:var(--muted);
+      max-width:640px;
+    }
+
+    .cta-row{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-top:34px;
+      flex-wrap:wrap;
+    }
+
+    .primary-btn{
+      border:0;
+      color:#07070b;
+      background:linear-gradient(135deg,#fff,#c9b8ff 50%,#74ebff);
+      padding:17px 24px;
+      border-radius:16px;
+      font-weight:800;
+      box-shadow:0 14px 40px rgba(126,95,255,.28);
+      cursor:pointer;
+      transition:.25s;
+    }
+    .primary-btn:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 18px 55px rgba(126,95,255,.4)}
+
+    .ghost-btn{
+      padding:16px 20px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.13);
+      color:#fff;
+      background:rgba(255,255,255,.045);
+      font-weight:700;
+    }
+
+    .microcopy{margin-top:15px;color:#73798f;font-size:.82rem}
+
+    .orb-stage{
+      min-height:600px;
+      display:grid;
+      place-items:center;
+      position:relative;
+      isolation:isolate;
+    }
+
+    .orbit{
+      position:absolute;
+      width:550px;height:550px;
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:50%;
+      animation:spin 18s linear infinite;
+    }
+
+    .orbit.o2{width:430px;height:430px;animation-direction:reverse;animation-duration:12s}
+    .orbit.o3{width:315px;height:315px;animation-duration:9s}
+
+    .orbit::before{
+      content:"";
+      position:absolute;
+      width:14px;height:14px;border-radius:50%;
+      background:var(--cyan);
+      box-shadow:0 0 25px var(--cyan);
+      left:50%;top:-7px;
+    }
+
+    .o2::before{background:var(--violet-2);box-shadow:0 0 25px var(--violet-2)}
+    .o3::before{background:var(--lime);box-shadow:0 0 25px var(--lime)}
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .brain-button{
+      width:260px;height:260px;border-radius:50%;
+      display:grid;place-items:center;
+      position:relative;
+      cursor:pointer;
+      background:
+        radial-gradient(circle at 36% 28%,rgba(255,255,255,.95),rgba(183,148,255,.8) 7%,rgba(98,79,214,.72) 28%,rgba(23,24,55,.92) 58%,#090a12 74%);
+      box-shadow:
+        inset -22px -30px 60px rgba(0,0,0,.5),
+        inset 20px 20px 55px rgba(255,255,255,.13),
+        0 0 0 1px rgba(255,255,255,.16),
+        0 0 85px rgba(138,92,255,.48),
+        0 0 150px rgba(80,230,255,.14);
+      animation:float 5s ease-in-out infinite;
+      transition:.25s;
+    }
+
+    .brain-button:hover{transform:scale(1.035)}
+    .brain-button:active{transform:scale(.97)}
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-14px)}
+    }
+
+    .brain-button::before{
+      content:"";
+      position:absolute;
+      inset:-34px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(138,92,255,.16),transparent 65%);
+      filter:blur(12px);
+      z-index:-1;
+    }
+
+    .button-inner{text-align:center}
+    .button-inner span{display:block;color:#c9cce0;font-size:.72rem;text-transform:uppercase;letter-spacing:.18em}
+    .button-inner strong{display:block;font-family:"Space Grotesk";font-size:1.45rem;margin-top:8px}
+    .button-inner small{display:block;color:#979db5;margin-top:8px}
+
+    .float-card{
+      position:absolute;
+      min-width:180px;
+      padding:16px 18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(11,12,23,.68);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(16px);
+    }
+    .float-card b{display:block;font-size:.9rem}
+    .float-card span{font-size:.76rem;color:var(--muted)}
+    .fc1{top:85px;right:2%}
+    .fc2{bottom:90px;left:0}
+    .fc3{bottom:45px;right:7%}
+
+    .metric{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;
+    }
+    .metric .bar{height:6px;flex:1;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+    .metric .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+    .metric em{font-style:normal;font-size:.74rem;color:#d9dcf0}
+
+    section{padding:110px 0}
+    .section-kicker{color:var(--cyan);font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+    .section-title{
+      font-family:"Space Grotesk";
+      font-size:clamp(2.4rem,5vw,4.6rem);
+      line-height:1.04;
+      letter-spacing:-.045em;
+      margin:16px 0 18px;
+    }
+    .section-copy{color:var(--muted);line-height:1.75;max-width:690px}
+
+    .proof-strip{
+      border-top:1px solid rgba(255,255,255,.08);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.02);
+      padding:24px 0;
+    }
+    .proof-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:28px;
+      flex-wrap:wrap;
+      color:#7f8499;
+      font-size:.85rem;
+      text-transform:uppercase;
+      letter-spacing:.11em;
+    }
+    .proof-row strong{color:#e8eaf4;font-size:1rem;letter-spacing:0}
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:46px;
+    }
+
+    .card{
+      padding:28px;
+      min-height:260px;
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,.1);
+      background:
+        linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+      position:relative;
+      overflow:hidden;
+      transition:.3s;
+    }
+    .card:hover{transform:translateY(-8px);border-color:rgba(183,148,255,.35)}
+    .card::after{
+      content:"";
+      width:180px;height:180px;border-radius:50%;
+      position:absolute;right:-70px;bottom:-90px;
+      background:radial-gradient(circle,rgba(138,92,255,.28),transparent 68%);
+    }
+    .icon{
+      width:52px;height:52px;border-radius:16px;
+      display:grid;place-items:center;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.1);
+      font-size:1.35rem;
+    }
+    .card h3{font-family:"Space Grotesk";font-size:1.3rem;margin:22px 0 12px}
+    .card p{color:var(--muted);line-height:1.65;font-size:.94rem}
+
+    .how-grid{
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:70px;
+      align-items:start;
+    }
+
+    .steps{display:grid;gap:16px}
+    .step{
+      padding:22px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.035);
+      border-radius:20px;
+      display:grid;
+      grid-template-columns:54px 1fr;
+      gap:18px;
+      align-items:start;
+    }
+    .step-num{
+      width:54px;height:54px;border-radius:17px;
+      display:grid;place-items:center;
+      font-family:"Space Grotesk";font-weight:700;
+      background:linear-gradient(135deg,rgba(138,92,255,.3),rgba(80,230,255,.12));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .step h4{margin:2px 0 8px;font-size:1.05rem}
+    .step p{margin:0;color:var(--muted);line-height:1.55;font-size:.9rem}
+
+    .quote{
+      margin-top:44px;
+      padding:30px;
+      border-left:3px solid var(--violet);
+      border-radius:0 20px 20px 0;
+      background:linear-gradient(90deg,rgba(138,92,255,.1),rgba(255,255,255,.02));
+      color:#dfe1ec;
+      font-size:1.08rem;
+      line-height:1.7;
+    }
+
+    .signup-shell{
+      position:relative;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:36px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 15% 10%,rgba(138,92,255,.3),transparent 35%),
+        radial-gradient(circle at 90% 90%,rgba(80,230,255,.18),transparent 35%),
+        rgba(255,255,255,.045);
+      padding:64px;
+      box-shadow:var(--shadow);
+    }
+
+    .signup-grid{
+      display:grid;
+      grid-template-columns:1fr .9fr;
+      gap:48px;
+      align-items:center;
+    }
+
+    .signup-box{
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(5,6,11,.56);
+      padding:24px;
+      backdrop-filter:blur(18px);
+    }
+
+    .signup-box label{display:block;font-size:.78rem;color:#b9bed0;margin-bottom:9px;font-weight:700}
+    .signup-box input{
+      width:100%;
+      padding:16px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.06);
+      color:#fff;
+      outline:none;
+      margin-bottom:12px;
+    }
+    .signup-box input:focus{border-color:rgba(80,230,255,.65);box-shadow:0 0 0 4px rgba(80,230,255,.08)}
+    .signup-box button{width:100%;margin-top:4px}
+    .success{display:none;margin-top:14px;color:var(--lime);font-size:.86rem;text-align:center}
+
+    footer{
+      padding:34px 0 46px;
+      color:#6f7487;
+      font-size:.83rem;
+    }
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+    .glow{
+      position:absolute;
+      width:350px;height:350px;border-radius:50%;
+      background:rgba(138,92,255,.12);
+      filter:blur(80px);
+      pointer-events:none;
+    }
+
+    .reveal{opacity:0;transform:translateY(24px);transition:.75s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+
+    .brand-lockup{margin:22px 0 24px}
+    .brand-name{font-family:"Space Grotesk";font-size:clamp(3.4rem,7vw,6.6rem);line-height:.88;letter-spacing:-.065em;margin:0}
+    .brand-positioning{font-family:"Space Grotesk";font-size:clamp(1.45rem,2.5vw,2.35rem);line-height:1.12;letter-spacing:-.035em;margin:20px 0 8px;color:#f5f6ff}
+    .brand-manifesto{font-size:1.04rem;color:#aeb4c9;font-weight:700;letter-spacing:.01em}
+    .brand-sequence{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+    .brand-sequence span{padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);font-family:"Space Grotesk";font-weight:700}
+    .brand-sequence i{font-style:normal;color:#666d83}
+    .movement-band{padding:22px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(90deg,rgba(138,92,255,.08),rgba(80,230,255,.04),rgba(191,255,99,.04))}
+    .movement-line{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;text-align:center;font-family:"Space Grotesk";font-weight:700;letter-spacing:-.02em}
+    .movement-line strong{font-size:1.1rem}
+    .movement-line span{color:#8f96aa}
+    .movement-cta{display:inline-flex;align-items:center;gap:10px;color:#fff}
+
+
+
+    /* CINEMATIC UPGRADE */
+    #neuralCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.45}
+    .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 72%,var(--bg));z-index:-1}
+    .brain-button{overflow:visible;transform-style:preserve-3d;will-change:transform,box-shadow}
+    .brain-button .metal-ring{position:absolute;inset:-13px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 0 18px rgba(255,255,255,.12),0 0 35px rgba(80,230,255,.13);pointer-events:none}
+    .brain-button .reflection{position:absolute;inset:10px 22px auto;height:44%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent);filter:blur(3px);opacity:.34;pointer-events:none;transform:rotate(-12deg)}
+    .pulse-ring{position:absolute;width:260px;height:260px;border:1px solid rgba(80,230,255,.55);border-radius:50%;opacity:0;pointer-events:none}
+    .pulse-ring.active{animation:ripple 1.25s ease-out}
+    @keyframes ripple{0%{opacity:.8;transform:scale(.82)}100%{opacity:0;transform:scale(1.85)}}
+    .dashboard{position:absolute;right:-20px;top:50%;width:300px;padding:22px;border-radius:24px;border:1px solid rgba(255,255,255,.15);background:rgba(7,8,17,.82);backdrop-filter:blur(24px);box-shadow:0 35px 100px rgba(0,0,0,.55),0 0 50px rgba(138,92,255,.15);opacity:0;transform:translate(25px,-35%) scale(.94);pointer-events:none;transition:.55s cubic-bezier(.2,.8,.2,1);z-index:8}
+    .dashboard.active{opacity:1;transform:translate(25px,-50%) scale(1)}
+    .dash-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#9299ae;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+    .dash-status{color:var(--lime)}
+    .dash-title{font-family:"Space Grotesk";font-size:1.75rem;margin:18px 0 5px}
+    .dash-sub{color:var(--muted);font-size:.84rem}
+    .dash-line{height:1px;background:rgba(255,255,255,.1);margin:20px 0}
+    .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .dash-grid div{padding:12px 8px;border-radius:13px;background:rgba(255,255,255,.055);text-align:center}
+    .dash-grid b{display:block;font-size:.92rem}.dash-grid span{font-size:.62rem;color:#858ba0}
+
+    .cinematic{padding:0;position:relative}
+    .cinematic-shell{min-height:410vh;position:relative}
+    .cinematic-sticky{height:100vh;position:sticky;top:0;display:grid;place-items:center;overflow:hidden}
+    .cinematic-sticky::before{content:"";position:absolute;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(138,92,255,.24),rgba(80,230,255,.07) 35%,transparent 68%);filter:blur(22px);transform:scale(var(--scene-scale,1));opacity:var(--scene-glow,.65)}
+    .cinematic-word{position:absolute;font-family:"Space Grotesk";font-weight:700;font-size:clamp(3.6rem,10vw,9rem);letter-spacing:-.07em;opacity:0;transform:translateY(70px) scale(.9);filter:blur(18px);transition:.18s linear;text-align:center}
+    .cinematic-word.active{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+    .cinematic-caption{position:absolute;bottom:10%;color:#9299ad;font-size:.78rem;text-transform:uppercase;letter-spacing:.24em}
+    .scroll-line{position:absolute;left:50%;bottom:3%;height:48px;width:1px;background:linear-gradient(var(--cyan),transparent)}
+
+    .proof-counters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+    .proof-counter{padding:28px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));text-align:center;position:relative;overflow:hidden}
+    .proof-counter::before{content:"";position:absolute;inset:auto 20% -45px;height:80px;background:var(--violet);filter:blur(55px);opacity:.25}
+    .proof-counter strong{display:block;font-family:"Space Grotesk";font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.05em}
+    .proof-counter span{display:block;color:var(--muted);font-size:.78rem;margin-top:7px;text-transform:uppercase;letter-spacing:.09em}
+
+    .final-ritual{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+    .final-ritual::before{content:"";position:absolute;width:650px;height:650px;border-radius:50%;background:radial-gradient(circle,rgba(138,92,255,.22),rgba(80,230,255,.05) 43%,transparent 68%);filter:blur(12px)}
+    .ritual-content{position:relative;z-index:2}
+    .ritual-words{font-family:"Space Grotesk";font-size:clamp(3.4rem,9vw,8rem);font-weight:700;line-height:.86;letter-spacing:-.07em}
+    .ritual-words span{display:block;opacity:.23;transition:.5s;cursor:default}
+    .ritual-words span:hover,.ritual-words span.lit{opacity:1;text-shadow:0 0 45px rgba(138,92,255,.45)}
+    .ritual-arrow{font-size:1.5rem;color:#596076;margin:.2rem 0}
+    .final-button{width:170px;height:170px;margin:42px auto 28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);background:radial-gradient(circle at 35% 28%,#fff,#a98cff 11%,#4e3daf 36%,#101121 68%);box-shadow:0 0 65px rgba(138,92,255,.42),inset -18px -22px 35px rgba(0,0,0,.48);font-weight:800;cursor:pointer;transition:.3s;color:white}
+    .final-button:hover{transform:scale(1.06);box-shadow:0 0 100px rgba(80,230,255,.35),0 0 65px rgba(138,92,255,.52)}
+    .movement-reveal{font-family:"Space Grotesk";font-size:clamp(1.7rem,4vw,3.2rem);opacity:0;transform:translateY(16px);transition:.5s}
+    .movement-reveal.active{opacity:1;transform:none}
+
+    @media(max-width:980px){.dashboard{right:50%;top:auto;bottom:0;transform:translate(50%,20px) scale(.94)}.dashboard.active{transform:translate(50%,0) scale(1)}.proof-counters{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){.proof-counters{grid-template-columns:1fr 1fr}.proof-counter{padding:20px 12px}.dashboard{width:280px}.cinematic-word{font-size:17vw}.final-button{width:140px;height:140px}}
+
+    @media(max-width:980px){
+      .nav-links{display:none}
+      .hero-grid,.how-grid,.signup-grid{grid-template-columns:1fr}
+      .hero{padding-top:50px}
+      .orb-stage{min-height:520px}
+      .cards{grid-template-columns:1fr 1fr}
+      h1{font-size:clamp(3.6rem,14vw,6.4rem)}
+    }
+
+    @media(max-width:640px){
+      nav{height:70px}
+      .hero{padding-top:38px}
+      .cards{grid-template-columns:1fr}
+      .orb-stage{min-height:430px;transform:scale(.76);margin:-30px -80px}
+      .float-card{min-width:155px}
+      .signup-shell{padding:28px}
+      section{padding:82px 0}
+      .proof-row{justify-content:center;text-align:center}
+      .nav-cta{padding:10px 14px}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+    }
+
+    /* ===== Final launch-grade refinement layer ===== */
+    :root{
+      --brand-ink:#070811;
+      --brand-violet:#9b75ff;
+      --brand-cyan:#65e8ff;
+      --brand-white:#fbfbff;
+    }
+
+    body{background-attachment:fixed}
+    .nav-wrap{z-index:100}
+    .nav-cta,.primary-btn,.ghost-btn,.final-button{position:relative;overflow:hidden}
+    .nav-cta::after,.primary-btn::after,.ghost-btn::after,.final-button::after{
+      content:"";position:absolute;inset:-2px;transform:translateX(-130%) skewX(-18deg);
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.36),transparent);
+      transition:transform .7s ease;pointer-events:none
+    }
+    .nav-cta:hover::after,.primary-btn:hover::after,.ghost-btn:hover::after,.final-button:hover::after{
+      transform:translateX(130%) skewX(-18deg)
+    }
+
+    .hero{min-height:calc(100svh - 78px);padding-top:42px}
+    .hero-grid{grid-template-columns:.92fr 1.08fr;gap:44px}
+    .brand-lockup{max-width:680px}
+    .brand-name{
+      margin:22px 0 8px;
+      font-size:clamp(4.25rem,8.3vw,8.2rem);
+      line-height:.82;
+      letter-spacing:-.085em;
+      filter:drop-shadow(0 12px 38px rgba(137,91,255,.22))
+    }
+    .brand-positioning{
+      margin:20px 0 10px;
+      font-family:"Space Grotesk";
+      font-size:clamp(1.8rem,3.3vw,3.4rem);
+      line-height:1.03;
+      letter-spacing:-.045em;
+      max-width:690px
+    }
+    .brand-manifesto{font-size:clamp(1rem,1.5vw,1.25rem);color:#c2c7d9}
+    .brand-sequence{
+      margin:25px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+      color:#f3f3ff;font-family:"Space Grotesk";font-weight:700;letter-spacing:-.02em
+    }
+    .brand-sequence span{
+      padding:9px 13px;border:1px solid rgba(255,255,255,.1);border-radius:999px;
+      background:rgba(255,255,255,.045);box-shadow:inset 0 1px rgba(255,255,255,.08)
+    }
+    .brand-sequence i{font-style:normal;color:#72798f}
+    .hero-copy{max-width:580px;font-size:1.04rem}
+    .hero-trust{
+      display:flex;gap:22px;margin-top:24px;flex-wrap:wrap;color:#8e95a9;font-size:.76rem;
+      letter-spacing:.05em;text-transform:uppercase
+    }
+    .hero-trust span{display:flex;align-items:center;gap:8px}
+    .hero-trust span::before{
+      content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)
+    }
+
+    .orb-stage{min-height:650px}
+    .brain-button{
+      width:286px;height:286px;
+      background:
+        radial-gradient(circle at 35% 27%,rgba(255,255,255,1) 0 3%,rgba(255,255,255,.88) 4%,rgba(197,169,255,.88) 10%,rgba(118,78,235,.8) 26%,rgba(29,28,64,.98) 58%,#090a11 74%);
+      box-shadow:
+        inset -30px -38px 75px rgba(0,0,0,.62),
+        inset 20px 20px 62px rgba(255,255,255,.15),
+        inset 0 0 0 2px rgba(255,255,255,.1),
+        0 0 0 1px rgba(255,255,255,.17),
+        0 0 100px rgba(138,92,255,.57),
+        0 0 190px rgba(80,230,255,.15)
+    }
+    .brain-button::after{
+      content:"";position:absolute;inset:18px;border-radius:50%;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:inset 0 0 40px rgba(255,255,255,.05)
+    }
+    .button-inner{z-index:4}
+    .button-inner strong{font-size:1.62rem}
+    .metal-ring{position:absolute;inset:-15px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 0 0 9px rgba(255,255,255,.025),0 0 55px rgba(153,110,255,.28)}
+    .reflection{
+      position:absolute;left:18%;top:11%;width:48%;height:20%;border-radius:50%;
+      background:linear-gradient(180deg,rgba(255,255,255,.38),transparent);
+      filter:blur(4px);transform:rotate(-18deg);opacity:.75
+    }
+    .dashboard{
+      width:340px;right:-5%;bottom:30px;
+      background:linear-gradient(160deg,rgba(18,19,35,.9),rgba(7,8,16,.82));
+      border:1px solid rgba(255,255,255,.14)
+    }
+
+    .problem-section{padding:130px 0 80px;position:relative}
+    .problem-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+    .problem-copy h2{
+      font-family:"Space Grotesk";font-size:clamp(2.8rem,5.6vw,5.5rem);
+      line-height:.94;letter-spacing:-.055em;margin:14px 0 24px
+    }
+    .problem-copy p{color:var(--muted);line-height:1.8;font-size:1.04rem;max-width:580px}
+    .attention-stack{display:grid;gap:14px;perspective:1200px}
+    .attention-card{
+      display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;
+      border:1px solid rgba(255,255,255,.1);border-radius:22px;
+      background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+      backdrop-filter:blur(16px);transition:.35s ease
+    }
+    .attention-card:hover{transform:translateX(-10px) rotateY(-2deg);border-color:rgba(112,230,255,.28)}
+    .attention-card strong{font-size:1rem}
+    .attention-card span{color:#858ca1;font-size:.86rem}
+    .signal{
+      width:52px;height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;flex:0 0 auto
+    }
+    .signal i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+    .attention-card:nth-child(1) .signal i{width:88%}
+    .attention-card:nth-child(2) .signal i{width:72%}
+    .attention-card:nth-child(3) .signal i{width:64%}
+    .attention-card:nth-child(4) .signal i{width:91%}
+
+    .protocol-section{padding:120px 0}
+    .protocol-shell{
+      border:1px solid rgba(255,255,255,.11);border-radius:34px;overflow:hidden;
+      background:
+        radial-gradient(circle at 12% 12%,rgba(140,91,255,.22),transparent 34%),
+        linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      box-shadow:var(--shadow)
+    }
+    .protocol-grid{display:grid;grid-template-columns:.78fr 1.22fr;min-height:650px}
+    .protocol-nav{padding:44px;border-right:1px solid rgba(255,255,255,.08)}
+    .protocol-nav h2{
+      font-family:"Space Grotesk";font-size:clamp(2.2rem,4vw,4.2rem);line-height:.98;
+      letter-spacing:-.05em;margin:12px 0 18px
+    }
+    .protocol-nav p{color:var(--muted);line-height:1.7}
+    .protocol-tabs{display:grid;gap:10px;margin-top:34px}
+    .protocol-tab{
+      width:100%;text-align:left;padding:16px 18px;border-radius:16px;color:#9da4b9;
+      border:1px solid transparent;background:transparent;cursor:pointer;transition:.25s
+    }
+    .protocol-tab:hover,.protocol-tab.active{
+      color:#fff;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.055)
+    }
+    .protocol-tab small{display:block;color:#6f768b;margin-top:5px}
+    .protocol-demo{padding:42px;display:flex;align-items:center;justify-content:center}
+    .phone{
+      width:min(390px,100%);min-height:570px;border-radius:42px;padding:13px;
+      background:linear-gradient(145deg,#363847,#090a11 38%,#242632);
+      box-shadow:0 35px 100px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.17);
+      transform:rotate(2deg)
+    }
+    .phone-screen{
+      min-height:544px;border-radius:32px;padding:28px;
+      background:
+        radial-gradient(circle at 70% 10%,rgba(80,230,255,.12),transparent 30%),
+        radial-gradient(circle at 10% 20%,rgba(138,92,255,.2),transparent 35%),
+        #080913;
+      border:1px solid rgba(255,255,255,.06)
+    }
+    .phone-top{display:flex;justify-content:space-between;color:#888fa4;font-size:.72rem}
+    .today-pill{
+      display:inline-flex;margin-top:44px;padding:8px 11px;border-radius:999px;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+      font-size:.72rem;color:#c8ccda;text-transform:uppercase;letter-spacing:.11em
+    }
+    .phone h3{font-family:"Space Grotesk";font-size:2.5rem;letter-spacing:-.055em;margin:18px 0 8px}
+    .phone .phone-desc{color:#969db1;line-height:1.55}
+    .protocol-list{display:grid;gap:12px;margin:30px 0}
+    .protocol-item{
+      display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:center;padding:13px;
+      border-radius:17px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)
+    }
+    .protocol-item b{
+      width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+      background:linear-gradient(145deg,rgba(147,102,255,.3),rgba(80,230,255,.12))
+    }
+    .protocol-item span{font-size:.86rem}.protocol-item small{display:block;color:#757c91;margin-top:3px}
+    .activate-app{
+      width:100%;padding:17px;border:0;border-radius:16px;font-weight:800;cursor:pointer;color:#080910;
+      background:linear-gradient(135deg,#fff,#c8b7ff 52%,#71eaff);
+      box-shadow:0 16px 42px rgba(123,86,255,.28)
+    }
+    .activation-result{text-align:center;color:var(--lime);font-size:.84rem;margin-top:14px;min-height:20px}
+
+    .identity-section{padding:120px 0}
+    .identity-head{text-align:center;max-width:860px;margin:0 auto 54px}
+    .identity-head h2{
+      font-family:"Space Grotesk";font-size:clamp(2.7rem,5vw,5rem);line-height:.98;
+      letter-spacing:-.055em;margin:15px 0 20px
+    }
+    .identity-head p{color:var(--muted);line-height:1.75}
+    .identity-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}
+    .identity-card{
+      min-height:330px;border-radius:30px;padding:34px;border:1px solid rgba(255,255,255,.1);
+      background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+      position:relative;overflow:hidden
+    }
+    .identity-card.large{min-height:500px}
+    .identity-card h3{font-family:"Space Grotesk";font-size:1.65rem;margin:8px 0 12px}
+    .identity-card p{color:var(--muted);line-height:1.65;max-width:520px}
+    .brain-map{
+      position:absolute;width:340px;height:340px;border-radius:50%;right:-40px;bottom:-70px;
+      background:
+        repeating-radial-gradient(circle,transparent 0 22px,rgba(255,255,255,.07) 23px 24px),
+        radial-gradient(circle,rgba(139,91,255,.32),rgba(80,230,255,.06) 55%,transparent 70%);
+      animation:slowPulse 5s ease-in-out infinite
+    }
+    .score-ring{
+      width:170px;height:170px;border-radius:50%;margin:38px auto 0;display:grid;place-items:center;
+      background:conic-gradient(var(--cyan) 0 76%,rgba(255,255,255,.07) 76%);
+      position:relative;box-shadow:0 0 55px rgba(80,230,255,.15)
+    }
+    .score-ring::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#0a0b14}
+    .score-ring div{position:relative;z-index:2;text-align:center}
+    .score-ring strong{display:block;font:700 2.4rem "Space Grotesk"}
+    .score-ring span{font-size:.74rem;color:#868da2}
+    @keyframes slowPulse{50%{transform:scale(1.05);opacity:.75}}
+
+    .closing-section{padding:150px 0 110px;text-align:center;position:relative}
+    .closing-section::before{
+      content:"";position:absolute;width:650px;height:650px;border-radius:50%;left:50%;top:50%;
+      transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(139,91,255,.18),transparent 67%);
+      filter:blur(14px);pointer-events:none
+    }
+    .closing-inner{position:relative;z-index:2}
+    .closing-kicker{color:#9fa6ba;text-transform:uppercase;letter-spacing:.18em;font-size:.74rem}
+    .closing-section h2{
+      font-family:"Space Grotesk";font-size:clamp(4.2rem,10vw,10rem);line-height:.78;
+      letter-spacing:-.085em;margin:30px 0
+    }
+    .closing-section h2 span{display:block}
+    .closing-section h2 span:nth-child(2){color:#a886ff}
+    .closing-section h2 span:nth-child(3){color:#70e7ff}
+    .closing-section h2 span:nth-child(4){
+      background:linear-gradient(90deg,#fff,#c1adff,#6fe9ff);-webkit-background-clip:text;color:transparent
+    }
+    .closing-section p{color:#a2a9bd;font-size:1.1rem;margin-bottom:36px}
+    .closing-button{font-size:1.02rem;padding:18px 28px}
+
+    @media(max-width:980px){
+      .problem-grid,.protocol-grid,.identity-grid{grid-template-columns:1fr}
+      .protocol-nav{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
+      .identity-card.large{min-height:420px}
+      .dashboard{right:2%}
+    }
+    @media(max-width:640px){
+      .hero-grid{gap:12px}
+      .brand-name{font-size:clamp(3.7rem,19vw,5.1rem)}
+      .brand-positioning{font-size:1.75rem}
+      .hero-trust{gap:12px}
+      .problem-section,.protocol-section,.identity-section{padding:84px 0}
+      .protocol-nav,.protocol-demo{padding:25px}
+      .phone{transform:none}
+      .identity-card{padding:26px}
+      .brain-map{opacity:.6}
+      .closing-section h2{font-size:clamp(4rem,22vw,6.7rem)}
+    }
+
+  
+    /* ===== Mobile-first production override: 320px–767px ===== */
+    @media (max-width: 767px){
+      html,body{width:100%;max-width:100%;overflow-x:hidden}
+      body{background-attachment:scroll}
+      #neuralCanvas{opacity:.16}
+      .container{width:calc(100% - 24px);max-width:none}
+      .nav-wrap{position:sticky;top:0}
+      nav{height:64px;gap:10px}
+      .logo{font-size:.98rem;white-space:nowrap}
+      .logo-mark{width:31px;height:31px;border-radius:11px}
+      .nav-links{display:none!important}
+      .nav-cta{font-size:.72rem;padding:10px 12px;white-space:nowrap}
+
+      .hero{min-height:auto;padding:30px 0 46px;overflow:hidden}
+      .hero-grid{display:flex!important;flex-direction:column;gap:6px;text-align:center}
+      .hero-grid>div:first-child{display:flex;flex-direction:column;align-items:center;width:100%}
+      .eyebrow{font-size:.64rem;line-height:1.25;padding:7px 10px;max-width:100%}
+      .brand-name,h1{font-size:clamp(3.25rem,17vw,4.9rem)!important;line-height:.86!important;letter-spacing:-.075em!important;margin:18px 0 10px!important;max-width:100%}
+      .brand-positioning{font-size:clamp(1.65rem,8.5vw,2.35rem)!important;line-height:1!important;margin:10px 0!important;max-width:20ch}
+      .brand-manifesto,.hero-copy{font-size:.9rem!important;line-height:1.62!important;max-width:34rem;margin-inline:auto}
+      .brand-sequence{justify-content:center;gap:6px!important;margin:16px 0 4px!important;font-size:.76rem}
+      .brand-sequence span{padding:7px 9px!important}
+      .brand-sequence i{font-size:.72rem}
+      .cta-row{display:grid!important;grid-template-columns:1fr;width:100%;gap:9px;margin-top:22px!important}
+      .primary-btn,.ghost-btn{width:100%;min-height:50px;padding:14px 16px!important;border-radius:15px;text-align:center}
+      .microcopy{font-size:.7rem;margin-top:11px!important}
+      .hero-trust{justify-content:center;gap:8px 13px!important;margin-top:16px!important;font-size:.59rem!important}
+
+      .orb-stage{width:100%;min-height:390px!important;height:390px;transform:none!important;margin:0!important;overflow:visible}
+      .orbit{width:335px!important;height:335px!important}
+      .orbit.o2{width:265px!important;height:265px!important}
+      .orbit.o3{width:200px!important;height:200px!important}
+      .brain-button{width:184px!important;height:184px!important}
+      .button-inner span{font-size:.54rem!important;letter-spacing:.13em}
+      .button-inner strong{font-size:1.12rem!important;margin-top:6px!important}
+      .button-inner small{font-size:.65rem!important;margin-top:5px!important}
+      .metal-ring{inset:-9px!important}
+      .float-card{min-width:0!important;width:auto!important;padding:10px 11px!important;border-radius:13px!important}
+      .float-card b{font-size:.68rem!important}
+      .float-card span{font-size:.58rem!important}
+      .fc1{top:43px!important;right:0!important}
+      .fc2{left:0!important;bottom:68px!important}
+      .fc3{right:0!important;bottom:36px!important}
+      .dashboard{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important;transform:translateY(120%) scale(.98)!important;border-radius:24px!important;padding:20px!important;z-index:120!important;max-height:72svh;overflow:auto}
+      .dashboard.active{transform:translateY(0) scale(1)!important}
+      .dashboard-close{width:40px;height:40px}
+
+      .proof-strip{padding:0!important}
+      .proof-row{display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;width:100%}
+      .proof-row span{padding:15px 7px;border-bottom:1px solid rgba(255,255,255,.06);font-size:.62rem!important;text-align:center}
+      .proof-row span:nth-child(odd){border-right:1px solid rgba(255,255,255,.06)}
+      .proof-row span:nth-last-child(-n+2){border-bottom:0}
+
+      section{padding:76px 0!important}
+      .problem-section,.protocol-section,.identity-section,.closing-section{padding:76px 0!important}
+      .problem-grid,.how-grid,.protocol-grid,.identity-grid,.signup-grid{display:grid!important;grid-template-columns:1fr!important;gap:28px!important}
+      .problem-copy,.identity-head,.section-copy{text-align:center}
+      .section-title,.problem-copy h2,.identity-head h2,.protocol-nav h2{font-size:clamp(2.15rem,10.2vw,3.2rem)!important;line-height:1!important;letter-spacing:-.052em!important}
+      .section-copy,.problem-copy p,.identity-head p,.protocol-nav p{font-size:.9rem!important;line-height:1.65!important}
+
+      .attention-stack{gap:10px!important}
+      .attention-card{padding:15px!important;border-radius:17px!important;text-align:left}
+      .attention-card strong{font-size:.83rem!important}
+      .attention-card span{font-size:.7rem!important}
+      .signal{width:44px!important}
+
+      .cinematic{min-height:auto!important;padding:88px 0!important}
+      .cinematic-word{font-size:18vw!important;line-height:.9!important}
+      .cinematic-copy{font-size:.88rem!important;padding-inline:14px}
+      .proof-counters{grid-template-columns:1fr 1fr!important;gap:8px!important}
+      .proof-counter{padding:17px 8px!important;border-radius:16px!important}
+      .proof-counter strong{font-size:1.55rem!important}
+      .proof-counter span{font-size:.58rem!important}
+
+      .cards{display:flex!important;overflow-x:auto;gap:12px!important;scroll-snap-type:x mandatory;padding:2px 1px 12px;scrollbar-width:none}
+      .cards::-webkit-scrollbar{display:none}
+      .card{flex:0 0 84%;min-height:250px!important;scroll-snap-align:center;padding:23px!important}
+
+      .steps{gap:10px!important}
+      .step{grid-template-columns:44px 1fr!important;gap:13px!important;padding:16px!important;border-radius:17px!important;text-align:left}
+      .step-num{width:44px!important;height:44px!important;border-radius:13px!important}
+      .step h4{font-size:.94rem!important}
+      .step p{font-size:.78rem!important}
+      .quote{font-size:.9rem!important;padding:21px!important;margin-top:28px!important;text-align:left}
+
+      .protocol-shell{border-radius:25px!important}
+      .protocol-nav,.protocol-demo{padding:22px!important;border-right:0!important}
+      .protocol-nav{border-bottom:1px solid rgba(255,255,255,.08)}
+      .protocol-tabs{grid-template-columns:1fr 1fr!important;gap:7px!important}
+      .protocol-tab{min-height:48px;padding:10px!important;text-align:center!important;font-size:.72rem}
+      .protocol-tab small{font-size:.61rem}
+      .phone{width:100%!important;max-width:360px!important;min-height:auto!important;transform:none!important;border-radius:34px!important;padding:9px!important}
+      .phone-screen{min-height:auto!important;border-radius:27px!important;padding:21px!important}
+      .phone h3{font-size:2rem!important}
+      .phone .phone-desc{font-size:.8rem!important}
+      .protocol-item{padding:10px!important;grid-template-columns:38px 1fr!important}
+      .protocol-item b{width:38px!important;height:38px!important}
+      .protocol-item span{font-size:.75rem!important}
+
+      .identity-card{min-height:auto!important;padding:24px!important;border-radius:23px!important;text-align:left}
+      .identity-card.large{min-height:400px!important}
+      .identity-card h3{font-size:1.4rem!important}
+      .identity-card p{font-size:.84rem!important}
+      .brain-map{width:270px!important;height:270px!important;right:-75px!important;bottom:-70px!important}
+      .score-ring{width:150px!important;height:150px!important}
+
+      .final-ritual{min-height:auto!important;padding:100px 0!important}
+      .ritual-words{font-size:15vw!important;line-height:.88!important}
+      .final-button{width:132px!important;height:132px!important;margin-top:28px!important}
+
+      .closing-section{overflow:hidden}
+      .closing-section h2{font-size:clamp(3.55rem,19vw,5.8rem)!important;line-height:.8!important;margin:26px 0!important}
+      .closing-section p{font-size:.92rem!important}
+      .closing-button{width:100%!important;min-height:50px}
+
+      .signup-shell{padding:23px!important;border-radius:25px!important}
+      .signup-grid{text-align:center}
+      .signup-box{padding:17px!important;border-radius:19px!important;text-align:left}
+      .signup-box input{min-height:50px!important}
+      .signup-box .primary-btn{width:100%}
+
+      footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom))!important}
+      .footer-row{flex-direction:column;align-items:center;text-align:center;gap:8px!important}
+    }
+
+    @media (max-width: 360px){
+      .container{width:calc(100% - 18px)}
+      .nav-cta{font-size:.66rem;padding-inline:9px}
+      .logo{font-size:.9rem}
+      .brand-name,h1{font-size:3.1rem!important}
+      .brand-positioning{font-size:1.55rem!important}
+      .orb-stage{height:365px;min-height:365px!important}
+      .orbit{width:310px!important;height:310px!important}
+      .orbit.o2{width:245px!important;height:245px!important}
+      .orbit.o3{width:185px!important;height:185px!important}
+      .brain-button{width:172px!important;height:172px!important}
+      .float-card{transform:scale(.92)}
+      .protocol-tabs{grid-template-columns:1fr!important}
+      .card{flex-basis:90%}
+    }
+
+    @media (min-width:768px) and (max-width:1023px){
+      .hero-grid,.problem-grid,.how-grid,.protocol-grid,.identity-grid,.signup-grid{grid-template-columns:1fr!important}
+      .hero-grid{text-align:center}
+      .hero-grid>div:first-child{display:flex;flex-direction:column;align-items:center}
+      .hero-trust,.brand-sequence,.cta-row{justify-content:center}
+      .orb-stage{min-height:560px!important}
+      .protocol-nav{border-right:0!important;border-bottom:1px solid rgba(255,255,255,.08)}
+      .cards{grid-template-columns:1fr 1fr!important}
+    }
+
+  
+.brain-manifesto{margin:28px 0 34px}
+.brain-manifesto p{margin:0 0 10px;font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.08}
+.brain-manifesto p:nth-child(1){font-size:clamp(2rem,4vw,2.7rem);color:#fff}
+.brain-manifesto p:nth-child(2){font-size:clamp(1.7rem,3vw,2.2rem);color:rgba(255,255,255,.85)}
+.brain-manifesto p:nth-child(3){font-size:clamp(1.45rem,2.5vw,1.9rem);color:rgba(255,255,255,.7)}
+.brain-manifesto p:nth-child(4){font-size:clamp(1.3rem,2.2vw,1.7rem);color:rgba(255,255,255,.55)}
+@media(max-width:768px){.brain-manifesto{text-align:center}.brain-manifesto p:nth-child(1){font-size:2rem}.brain-manifesto p:nth-child(2){font-size:1.5rem}.brain-manifesto p:nth-child(3),.brain-manifesto p:nth-child(4){font-size:1.2rem}}
+
+</style>
+</head>
+
+<body>
+  <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">
+          <span class="logo-mark"></span>
+          <span>BrainButton™</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#why">Why it works</a>
+          <a href="#how">How it works</a>
+          <a href="#join">Join early access</a>
+        </div>
+
+        <a class="nav-cta" href="#join">Join the movement →</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="glow" style="top:8%;left:-8%"></div>
+
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            The world’s first brain fitness club
+          </div>
+
+          <div class="brand-lockup">
+            <h1 class="brand-name gradient-text">BrainButton™</h1>
+            <h2 class="brand-positioning">The World's First Brain Fitness Club</h2>
+
+            <div class="brain-manifesto">
+                <p>Don't Let Your Brain Get Weak.</p>
+                <p>Your Brain Needs Exercise.</p>
+                <p>Keep It Strong.</p>
+                <p>Never Skip Brain Day.</p>
+            </div>
+            <div class="brand-sequence" aria-label="Press, Activate, Adapt">
+              <span>Press.</span><i>→</i><span>Activate.</span><i>→</i><span>Adapt.</span>
+            </div>
+          </div>
+
+          <p class="hero-copy">
+            BrainButton transforms neuroscience, cognition, and behavioral science into tiny daily activations that help you focus deeper, learn faster, think clearer, and intentionally train the brain behind your future.
+          </p>
+
+          <div class="cta-row">
+            <a class="primary-btn" href="#join">Press Your First BrainButton</a>
+            <a class="ghost-btn" href="#how">Discover the method</a>
+          </div>
+
+          <p class="microcopy">Join the movement. Founding members receive priority access.</p>
+          <div class="hero-trust" aria-label="BrainButton principles">
+            <span>2-minute rituals</span>
+            <span>Science translated into action</span>
+            <span>Built for daily use</span>
+          </div>
+        </div>
+
+        <div class="orb-stage">
+          <div class="orbit"></div>
+          <div class="orbit o2"></div>
+          <div class="orbit o3"></div>
+
+          <div class="pulse-ring" id="pulseRing"></div>
+          <button class="brain-button" id="brainButton" aria-label="Activate BrainButton">
+            <span class="metal-ring"></span><span class="reflection"></span>
+            <div class="button-inner">
+              <span>Press to activate</span>
+              <strong id="buttonTitle">Deep Focus</strong>
+              <small id="buttonHint">Your daily brain training</small>
+            </div>
+          </button>
+
+          <div class="float-card fc1">
+            <b>Neural Readiness</b>
+            <div class="metric">
+              <div class="bar"><i style="width:86%"></i></div>
+              <em>86%</em>
+            </div>
+          </div>
+
+          <div class="float-card fc2">
+            <b>Focus Window</b>
+            <span>Best time: 9:40–11:10 AM</span>
+          </div>
+
+          <div class="float-card fc3">
+            <b>Brain Streak</b>
+            <span>12 days of intentional growth</span>
+          </div>
+
+          <aside class="dashboard" id="dashboard" aria-live="polite">
+            <div class="dash-top"><span>Today's BrainButton</span><span class="dash-status">Activated ✓</span></div>
+            <div class="dash-title" id="dashTitle">Deep Focus</div>
+            <div class="dash-sub" id="dashSub">Your 90-second neural activation is ready.</div>
+            <div class="dash-line"></div>
+            <div class="dash-grid">
+              <div><b>90s</b><span>Protocol</span></div>
+              <div><b>+12%</b><span>Focus</span></div>
+              <div><b>Day 12</b><span>Streak</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="movement-band">
+      <div class="container movement-line">
+        <strong>Press.</strong><span>Activate what your brain can become.</span><strong>Adapt.</strong>
+        <a class="movement-cta" href="#join">Join the movement <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="proof-strip">
+      <div class="container proof-row">
+        <span>Built on <strong>Neuroscience</strong></span>
+        <span>Designed for <strong>Real Life</strong></span>
+        <span>Powered by <strong>Daily Action</strong></span>
+        <span>Made for <strong>Curious Minds</strong></span>
+      </div>
+    </div>
+
+    <section class="problem-section" aria-labelledby="problem-title">
+      <div class="container problem-grid">
+        <div class="problem-copy reveal">
+          <div class="section-kicker">The attention crisis</div>
+          <h2 id="problem-title">Your brain wasn’t built for this much noise.</h2>
+          <p>
+            Every notification, tab, deadline, and algorithm competes for the same limited cognitive resources.
+            BrainButton does not ask you to consume more. It gives you one precise action that helps you reclaim control.
+          </p>
+        </div>
+        <div class="attention-stack reveal">
+          <div class="attention-card"><div><strong>Constant context switching</strong><span>Fragments deep attention</span></div><div class="signal"><i></i></div></div>
+          <div class="attention-card"><div><strong>Information without application</strong><span>Creates knowledge overload</span></div><div class="signal"><i></i></div></div>
+          <div class="attention-card"><div><strong>Untrained mental habits</strong><span>Run automatically</span></div><div class="signal"><i></i></div></div>
+          <div class="attention-card"><div><strong>Reactive digital environments</strong><span>Decide what gets your mind</span></div><div class="signal"><i></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cinematic" id="journey">
+      <div class="cinematic-shell" id="cinematicShell">
+        <div class="cinematic-sticky" id="cinematicSticky">
+          <div class="cinematic-word gradient-text active">Knowledge</div>
+          <div class="cinematic-word gradient-text">Activation</div>
+          <div class="cinematic-word gradient-text">Adaptation</div>
+          <div class="cinematic-word gradient-text">Transformation</div>
+          <div class="cinematic-caption">Scroll to train the mind</div>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="section-kicker reveal">A new category of fitness</div>
+        <h2 class="section-title reveal">You train your body.<br>Now train your brain.</h2>
+        <p class="section-copy reveal">
+          BrainButton is not another content app. It is a daily brain fitness ritual: one science-backed insight, one practical activation, and one intentional step toward a stronger mind.
+        </p>
+
+
+        <div class="proof-counters reveal" aria-label="BrainButton scientific scale">
+          <div class="proof-counter"><strong data-count="365">0</strong><span>BrainButtons</span></div>
+          <div class="proof-counter"><strong data-count="50">0</strong><span>Brain Systems</span></div>
+          <div class="proof-counter"><strong data-count="1000">0</strong><span>Scientific Findings</span></div>
+          <div class="proof-counter"><strong>1</strong><span>Daily Action</span></div>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal">
+            <div class="icon">◉</div>
+            <h3>One powerful insight</h3>
+            <p>Discover the hidden mechanisms behind attention, memory, creativity, energy, decision-making, and human performance.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">↯</div>
+            <h3>One instant action</h3>
+            <p>Every BrainButton gives you a fast, practical move you can use immediately—not someday, not after a 10-hour course.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon">∞</div>
+            <h3>One evolving mind</h3>
+            <p>Small activations compound into stronger habits, sharper awareness, and a brain that becomes more intentional over time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container how-grid">
+        <div>
+          <div class="section-kicker reveal">Press. Activate. Adapt.</div>
+          <h2 class="section-title reveal">The daily training system for your mind.</h2>
+          <p class="section-copy reveal">
+            BrainButton is designed around a simple principle: the best mental upgrade is the one you actually use.
+          </p>
+
+          <div class="quote reveal">
+            “You do not need more information. You need the right insight at the exact moment it can change your behavior.”
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <div>
+              <h4>Receive your BrainButton</h4>
+              <p>A concise, high-impact idea based on neuroscience, cognition, performance, or behavioral science.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <div>
+              <h4>Activate it in real life</h4>
+              <p>Use a simple protocol, prompt, challenge, or mental switch designed to create immediate application.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <div>
+              <h4>Build your cognitive edge</h4>
+              <p>Track the ideas that work for you and develop a personal library of mental tools you can return to anytime.</p>
+            </div>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-num">04</div>
+            <div>
+              <h4>Become harder to distract</h4>
+              <p>Over time, you begin to recognize your own patterns, protect your attention, and direct your mind with more control.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="protocol-section" id="experience">
+      <div class="container">
+        <div class="protocol-shell reveal">
+          <div class="protocol-grid">
+            <div class="protocol-nav">
+              <div class="section-kicker">Inside BrainButton</div>
+              <h2>One button.<br>One protocol.<br>One shift.</h2>
+              <p>Select a daily training mode and preview the kind of activation members receive.</p>
+              <div class="protocol-tabs" role="tablist">
+                <button class="protocol-tab active" data-mode="focus">Deep Focus<small>Protect your attention</small></button>
+                <button class="protocol-tab" data-mode="memory">Memory Lock<small>Encode what matters</small></button>
+                <button class="protocol-tab" data-mode="reset">NeuroReset<small>Clear cognitive noise</small></button>
+                <button class="protocol-tab" data-mode="creative">Creative Spark<small>Break the obvious pattern</small></button>
+              </div>
+            </div>
+            <div class="protocol-demo">
+              <div class="phone" aria-label="BrainButton app preview">
+                <div class="phone-screen">
+                  <div class="phone-top"><span>9:41</span><span>BrainButton™</span></div>
+                  <span class="today-pill">Today’s BrainButton</span>
+                  <h3 id="phoneTitle">Deep Focus</h3>
+                  <p class="phone-desc" id="phoneDesc">A 90-second activation designed to reduce mental switching before important work.</p>
+                  <div class="protocol-list" id="protocolList">
+                    <div class="protocol-item"><b>01</b><span>Close every nonessential input<small>20 seconds</small></span></div>
+                    <div class="protocol-item"><b>02</b><span>Slow your exhale<small>30 seconds</small></span></div>
+                    <div class="protocol-item"><b>03</b><span>Name one outcome<small>40 seconds</small></span></div>
+                  </div>
+                  <button class="activate-app" id="activateApp">Activate Deep Focus</button>
+                  <div class="activation-result" id="activationResult"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="identity-section">
+      <div class="container">
+        <div class="identity-head reveal">
+          <div class="section-kicker">A fitness identity for the mind</div>
+          <h2>Not another wellness feed.<br>A system you can feel.</h2>
+          <p>BrainButton brings together daily training, personal patterns, progress, and a community built around intentional cognitive growth.</p>
+        </div>
+        <div class="identity-grid">
+          <article class="identity-card large reveal">
+            <div class="section-kicker">Your cognitive profile</div>
+            <h3>See how your mind trains over time.</h3>
+            <p>Track the BrainButtons that work best for you, discover your strongest training windows, and build a personal library of repeatable cognitive tools.</p>
+            <div class="brain-map"></div>
+          </article>
+          <article class="identity-card reveal">
+            <div class="section-kicker">Weekly signal</div>
+            <h3>Brain Readiness</h3>
+            <p>A simple view of consistency, recovery, focus, and activation.</p>
+            <div class="score-ring"><div><strong>76</strong><span>READY</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-ritual" id="movement">
+      <div class="ritual-content reveal">
+        <div class="section-kicker">Your evolution begins with a press</div>
+        <div class="ritual-words" id="ritualWords">
+          <span>Press.</span><div class="ritual-arrow">↓</div>
+          <span>Activate.</span><div class="ritual-arrow">↓</div>
+          <span>Adapt.</span><div class="ritual-arrow">↓</div>
+          <span>Become.</span>
+        </div>
+        <button class="final-button" id="finalButton">PRESS</button>
+        <div class="movement-reveal" id="movementReveal">Join the Movement.</div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="container closing-inner reveal">
+        <div class="closing-kicker">The movement begins with one action</div>
+        <h2><span>Press.</span><span>Activate.</span><span>Adapt.</span><span>Become.</span></h2>
+        <p>Train the brain behind your future.</p>
+        <a class="primary-btn closing-button" href="#join">Press Your First BrainButton →</a>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="container">
+        <div class="signup-shell reveal">
+          <div class="signup-grid">
+            <div>
+              <div class="section-kicker">Join the movement</div>
+              <h2 class="section-title">Train the brain<br>behind your future.</h2>
+              <p class="section-copy">
+                Become a founding member of the world’s first brain fitness club. Get early access to daily BrainButtons, exclusive cognitive experiments, and your personal brain-training dashboard.
+              </p>
+            </div>
+
+            <form class="signup-box" id="signupForm">
+              <label for="name">YOUR NAME</label>
+              <input id="name" name="name" type="text" placeholder="Enter your name" required>
+
+              <label for="email">EMAIL ADDRESS</label>
+              <input id="email" name="email" type="email" placeholder="you@email.com" required>
+
+              <button class="primary-btn" type="submit">Become a Founding Member →</button>
+              <div class="success" id="successMessage">Welcome to the movement. Your brain just pressed start.</div>
+              <p class="microcopy" style="text-align:center;margin-bottom:0">Prototype form — connect this to your email platform before launch.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© 2026 BrainButton™. The World’s First Brain Fitness Club.</span>
+      <span>Press. Activate. Adapt.</span>
+    </div>
+  </footer>
+
+  <script>
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    const protocols = [
+      ["Deep Focus", "90 seconds to activate"],
+      ["Memory Lock", "Encode what matters"],
+      ["NeuroReset", "Clear mental noise"],
+      ["Creative Spark", "Break the obvious pattern"],
+      ["Decision Mode", "Reduce cognitive friction"]
+    ];
+
+    let protocolIndex = 0;
+    const brainButton = document.getElementById('brainButton');
+    const buttonTitle = document.getElementById('buttonTitle');
+    const buttonHint = document.getElementById('buttonHint');
+
+    brainButton.addEventListener('click', () => {
+      protocolIndex = (protocolIndex + 1) % protocols.length;
+      buttonTitle.textContent = protocols[protocolIndex][0];
+      buttonHint.textContent = protocols[protocolIndex][1];
+      document.getElementById('dashTitle').textContent = protocols[protocolIndex][0];
+      document.getElementById('dashSub').textContent = protocols[protocolIndex][1] + '. Your activation is ready.';
+      document.getElementById('dashboard').classList.add('active');
+      const ring = document.getElementById('pulseRing');
+      ring.classList.remove('active'); void ring.offsetWidth; ring.classList.add('active');
+
+      brainButton.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(.94)' },
+        { transform: 'scale(1.07)' },
+        { transform: 'scale(1)' }
+      ], { duration: 500, easing: 'ease-out' });
+    });
+
+
+
+    // Interactive neural field
+    const canvas = document.getElementById('neuralCanvas');
+    const ctx = canvas.getContext('2d');
+    let mouse = {x: innerWidth/2, y: innerHeight/2};
+    let nodes = [];
+    function resizeCanvas(){
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = innerWidth*dpr; canvas.height = innerHeight*dpr;
+      canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      nodes = Array.from({length:Math.min(76,Math.floor(innerWidth/18))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18}));
+    }
+    addEventListener('resize',resizeCanvas);resizeCanvas();
+    addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+    function drawNeurons(){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>innerWidth)n.vx*=-1;if(n.y<0||n.y>innerHeight)n.vy*=-1});
+      for(let i=0;i<nodes.length;i++){
+        const a=nodes[i];
+        for(let j=i+1;j<nodes.length;j++){
+          const b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+          if(d<115){ctx.strokeStyle=`rgba(139,108,255,${(1-d/115)*.13})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+        }
+        const md=Math.hypot(a.x-mouse.x,a.y-mouse.y);
+        if(md<180){ctx.strokeStyle=`rgba(80,230,255,${(1-md/180)*.38})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
+        ctx.fillStyle='rgba(220,225,255,.38)';ctx.beginPath();ctx.arc(a.x,a.y,1.25,0,Math.PI*2);ctx.fill();
+      }
+      requestAnimationFrame(drawNeurons)
+    }
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) drawNeurons();
+
+    // Cinematic scroll sequence
+    const cinema = document.getElementById('cinematicShell');
+    const cinemaSticky = document.getElementById('cinematicSticky');
+    const cinemaWords = [...document.querySelectorAll('.cinematic-word')];
+    addEventListener('scroll',()=>{
+      const r=cinema.getBoundingClientRect();
+      const max=cinema.offsetHeight-innerHeight;
+      const progress=Math.max(0,Math.min(1,-r.top/max));
+      const index=Math.min(3,Math.floor(progress*4));
+      cinemaWords.forEach((w,i)=>w.classList.toggle('active',i===index));
+      cinemaSticky.style.setProperty('--scene-scale',String(.9+progress*.6));
+      cinemaSticky.style.setProperty('--scene-glow',String(.45+progress*.4));
+    },{passive:true});
+
+    // Count-up social proof
+    const counters=document.querySelectorAll('[data-count]');
+    const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(!entry.isIntersecting||entry.target.dataset.done)return;
+      entry.target.dataset.done='1';const target=+entry.target.dataset.count;const start=performance.now();
+      function tick(now){const p=Math.min(1,(now-start)/1300);const value=Math.floor(target*(1-Math.pow(1-p,3)));entry.target.textContent=value+(target>=1000?'+':'+');if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)
+    }),{threshold:.5});counters.forEach(c=>countObserver.observe(c));
+
+    // Final ritual
+    const finalButton=document.getElementById('finalButton');
+    const ritualSpans=[...document.querySelectorAll('#ritualWords span')];
+    const movementReveal=document.getElementById('movementReveal');
+    finalButton.addEventListener('click',()=>{
+      ritualSpans.forEach((s,i)=>setTimeout(()=>s.classList.add('lit'),i*170));
+      setTimeout(()=>movementReveal.classList.add('active'),650);
+      finalButton.textContent='ACTIVATED ✓';
+    });
+
+
+    // Interactive product protocol preview
+    const protocolData = {
+      focus:{
+        title:'Deep Focus',
+        desc:'A 90-second activation designed to reduce mental switching before important work.',
+        steps:[['Close every nonessential input','20 seconds'],['Slow your exhale','30 seconds'],['Name one outcome','40 seconds']]
+      },
+      memory:{
+        title:'Memory Lock',
+        desc:'A compact encoding ritual that helps important ideas survive beyond the moment.',
+        steps:[['Recall without looking','25 seconds'],['Connect it to one known idea','30 seconds'],['Say the takeaway aloud','35 seconds']]
+      },
+      reset:{
+        title:'NeuroReset',
+        desc:'A fast pattern interrupt for moments when your mind feels crowded or reactive.',
+        steps:[['Drop your shoulders','20 seconds'],['Name the dominant thought','25 seconds'],['Choose the next controllable action','45 seconds']]
+      },
+      creative:{
+        title:'Creative Spark',
+        desc:'A constraint-based prompt that helps your brain escape its first, most obvious answer.',
+        steps:[['Write the expected answer','20 seconds'],['Invert one assumption','30 seconds'],['Generate three unlikely links','40 seconds']]
+      }
+    };
+    const protocolTabs=[...document.querySelectorAll('.protocol-tab')];
+    const phoneTitle=document.getElementById('phoneTitle');
+    const phoneDesc=document.getElementById('phoneDesc');
+    const protocolList=document.getElementById('protocolList');
+    const activateApp=document.getElementById('activateApp');
+    const activationResult=document.getElementById('activationResult');
+    let activeMode='focus';
+
+    function renderProtocol(mode){
+      activeMode=mode;
+      const data=protocolData[mode];
+      phoneTitle.textContent=data.title;
+      phoneDesc.textContent=data.desc;
+      protocolList.innerHTML=data.steps.map((step,index)=>`
+        <div class="protocol-item"><b>0${index+1}</b><span>${step[0]}<small>${step[1]}</small></span></div>
+      `).join('');
+      activateApp.textContent=`Activate ${data.title}`;
+      activationResult.textContent='';
+      protocolTabs.forEach(tab=>tab.classList.toggle('active',tab.dataset.mode===mode));
+    }
+    protocolTabs.forEach(tab=>tab.addEventListener('click',()=>renderProtocol(tab.dataset.mode)));
+    activateApp.addEventListener('click',()=>{
+      activationResult.textContent=`${protocolData[activeMode].title} activated ✓`;
+      activateApp.textContent='Activated ✓';
+      activateApp.animate([{transform:'scale(1)'},{transform:'scale(.97)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],
+        {duration:420,easing:'ease-out'});
+    });
+
+    const form = document.getElementById('signupForm');
+    const success = document.getElementById('successMessage');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      success.style.display = 'block';
+      form.querySelector('button').textContent = 'Welcome to BrainButton ✓';
+      form.querySelector('button').disabled = true;
+    });
+  </script>
+</body>
+</html>
